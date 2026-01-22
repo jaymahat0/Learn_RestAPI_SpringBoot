@@ -1,0 +1,11 @@
+1. .idea : This folder is for some settings of intellij. (Not important)
+
+2. .mvn : This folder is for maven management. (Not important)
+
+3. src : It has two primary folders i. main     ii. test
+    i. main : All the codes and packages will be in this folder.
+    ii. test : All the codes regarding test of different segments/ classes
+               of the code in main folder will be written here.
+
+4. In the main we have a folder named 'resource'. What does it do ?
+    The resource folder is used for configuring our spring boot project.

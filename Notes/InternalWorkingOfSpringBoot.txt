@@ -1,0 +1,60 @@
+What is Bean ?
+->  Beans are java objects that are managed by spring container.
+    To make a bean of a class we need to annotate @Component to the java
+    class.
+    While compiling the code, java creates Bean of classes annotated with
+    @Component. This is done by spring. This is called Component scanning.
+
+    Other Annotation that are used for creating beans are:
+        a. @Component
+        b. @Controller
+        c. @Service
+        d. @Repository
+        e. @RestController
+
+    We can use this Bean in the entire code base whenever need. We don't
+    have to create object all the time.
+    To use the Bean object we need to Annotate the variable of the class
+    with @Autowire.
+    We can also use a method called 'constructor dependency injection',
+    in this method we receive the beans as arguments of constructor. Spring
+    provides these parameters by its own.
+    Key difference in the two method :
+        @Autowire : variable cannot be declared as final.
+        Constructor dependency injection : variable can be final.
+
+What happen when you click on the run on Spring Boot Application?
+->  1. JVM starts and main() method is executed
+
+    2. SpringApplication.run(MyApp.class, args)
+
+    3. Spring Boot detects:
+       - @SpringBootApplication on MyApp.class
+       - Which includes:
+         ├─ @SpringBootConfiguration → marks as @Configuration
+         ├─ @ComponentScan → scans current package & subpackages
+         └─ @EnableAutoConfiguration → loads auto-configs from spring.factories
+
+    4. Creates a SpringApplication object:
+       - Sets up ApplicationContext
+       - Sets up Environment
+       - Registers Listeners, Initializers
+
+    5. ApplicationContext is created
+
+    6. Environment is prepared (e.g., application.properties, args, profiles)
+
+    7. Beans are scanned and registered via @ComponentScan
+       and Auto-configured beans are registered
+       (e.g., DataSource, WebServer)
+
+    8. ApplicationContext is refreshed:
+       - All beans are created
+       - Dependencies are autowired
+       - Lifecycle methods are called
+
+    9. Embedded Web Server (e.g., Tomcat) is started
+
+    10. CommandLineRunner or ApplicationRunner beans (if any) are executed
+
+    11. Application is now fully started and ready to serve requests

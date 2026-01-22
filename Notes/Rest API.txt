@@ -1,0 +1,121 @@
+API -> Application Programming Interface
+
+MVC Architecture -> MVC (Model View Controller) is a design pattern
+    which makes the project scalable and easy to maintain.
+
+    Client Request ----> Controller (Request processor) ------> Model (Application data) -------> View (Response eg. xml, json) --------> client Response
+
+How does a web server works in spring boot?
+->  +------------------+
+     |     Client      |
+     +------------------+
+              |
+              |HTTP Request
+              |
+              v
+     +------------------+
+     |     Tomcat       |
+     |   (Web Server)   |
+     +------------------+
+               |
+               |
+               |
+               v
+     +-----------------------+
+     |   DispatchServlet     |
+     |(Router and Dispatcher)|
+     +-----------------------+
+               |
+               |
+               |
+               |
+     +----------------------------------------------------------------+
+     DispatcherServlet:
+      1. It creates HttpServletRequest and HttpServletResponse objects.
+      2. It then delegates the request to HandlerMapping
+         (like @GetMapping("/api/hello")).
+      3. The controller method is invoked.
+     +-----------------------------------------------------------------+
+               |
+               |
+               |
+               v
+     +------------------------------+
+     |         Controller           |
+     |(Handles Request and Response)|
+     +------------------------------+
+               |
+               |
+               |
+               |
+     +------------------+
+     1. Validation
+     2. Authentication
+     3. Business Logic
+     4. DB Query
+     +------------------+
+               |
+               |
+               |
+               v
+     +---------------------+
+     |HttpMessage Converter|
+     |(JSON Serialization) |
+     +---------------------+
+               |
+               |
+               |
+               v
+     +---------------------+
+     |       Tomcat        |
+     |     (Web Server)    |
+     +---------------------+
+               |
+               |JSON Response
+               |
+               v
+     +---------------------+
+     |      Client         |
+     +---------------------+
+
+Three Layer Architecture of Spring Boot Application :
+->                      Client
+                            A
+                            |
+  (converted JSON response)A|(Client Request)V
+                            |
+                            V
+                +-----------------------+
+                |   Presentation Layer  |
+                +-----------------------+
+                            A
+                            |
+                            |(Data transfer object)v
+     (Data transfer object)A|
+                            |
+                            V
+                +-----------------------+
+                |    Service Layer      |
+                +-----------------------+
+                            A
+                            |
+                            |
+                    (Entity)|(Entity)
+                            |
+                            |
+                            V
+                +-----------------------+
+                |   Persistence Layer   |
+                |           (or)        |
+                |   Data access Layer   |
+                +-----------------------+
+                            A
+                            |
+                            |
+                            |
+                            |
+                            |
+                            V
+                     +--------------+
+                     |   Database   |
+                     +--------------+
